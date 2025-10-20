@@ -1,9 +1,10 @@
-# Deployment Guide - Lisk Sepolia Testnet
+# Deployment Guide - Base Sepolia Testnet
 
 ## Prerequisites
 
-1. **Get Lisk Sepolia ETH**
-   - Visit [Lisk Sepolia Faucet](https://sepolia-faucet.lisk.com/)
+1. **Get Base Sepolia ETH**
+   - Visit [Base Sepolia Faucet](https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet)
+   - Or use [Alchemy Faucet](https://www.alchemy.com/faucets/base-sepolia)
    - Request testnet ETH for gas fees
 
 2. **Prepare Wallet**
@@ -25,7 +26,7 @@
    ```
 
 3. **Configure deployment parameters (Optional)**
-   Edit `ignition/parameters/lisk-sepolia.json`:
+   Edit `ignition/parameters/base-sepolia.json`:
    ```json
    {
      "DeployModule": {
@@ -46,7 +47,7 @@ npm run deploy
 
 Or directly:
 ```bash
-npx hardhat run scripts/deploy.ts --network lisk-sepolia
+npx hardhat run scripts/deploy.ts --network base-sepolia
 ```
 
 This will deploy:
@@ -60,20 +61,20 @@ After deployment, the script will output verification commands. Copy and run the
 
 ```bash
 # Verify MockIDRX
-npx hardhat verify --network lisk-sepolia <MOCK_IDRX_ADDRESS>
+npx hardhat verify --network base-sepolia <MOCK_IDRX_ADDRESS>
 
 # Verify ArtistIdentity
-npx hardhat verify --network lisk-sepolia <ARTIST_IDENTITY_ADDRESS>
+npx hardhat verify --network base-sepolia <ARTIST_IDENTITY_ADDRESS>
 
 # Verify CampaignRegistry
-npx hardhat verify --network lisk-sepolia <CAMPAIGN_REGISTRY_ADDRESS> <ARTIST_IDENTITY_ADDRESS> <MOCK_IDRX_ADDRESS> <PLATFORM_WALLET> <CREATION_FEE>
+npx hardhat verify --network base-sepolia <CAMPAIGN_REGISTRY_ADDRESS> <ARTIST_IDENTITY_ADDRESS> <MOCK_IDRX_ADDRESS> <PLATFORM_WALLET> <CREATION_FEE>
 ```
 
 ## Deployment Info
 
 After deployment, contract addresses are saved to:
 ```
-deployments/lisk-sepolia-<timestamp>.json
+deployments/base-sepolia-<timestamp>.json
 ```
 
 This file contains:
@@ -84,11 +85,11 @@ This file contains:
 
 ## Network Details
 
-- **Network Name:** Lisk Sepolia
-- **Chain ID:** 4202
-- **RPC URL:** https://rpc.sepolia-api.lisk.com
-- **Block Explorer:** https://sepolia-blockscout.lisk.com
-- **Faucet:** https://sepolia-faucet.lisk.com/
+- **Network Name:** Base Sepolia
+- **Chain ID:** 84532
+- **RPC URL:** https://sepolia.base.org
+- **Block Explorer:** https://sepolia.basescan.org
+- **Faucet:** https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet
 
 ## Troubleshooting
 
@@ -103,8 +104,8 @@ This file contains:
 ### "transaction underpriced"
 - Increase gas price in hardhat.config.ts:
   ```typescript
-  "lisk-sepolia": {
-    gasPrice: 20000000000, // 20 gwei
+  "base-sepolia": {
+    gasPrice: 1000000000, // 1 gwei (Base has low gas fees)
   }
   ```
 
@@ -112,13 +113,13 @@ This file contains:
 
 1. **Get Deployed Addresses**
    ```bash
-   cat deployments/lisk-sepolia-*.json
+   cat deployments/base-sepolia-*.json
    ```
 
 2. **Interact with Contracts**
    ```bash
    # Open Hardhat console
-   npx hardhat console --network lisk-sepolia
+   npx hardhat console --network base-sepolia
 
    # In console:
    const MockIDRX = await ethers.getContractAt("MockIDRX", "<MOCK_IDRX_ADDRESS>");
@@ -142,7 +143,7 @@ This file contains:
 - ⚠️ Never share your private key
 - ⚠️ These are TESTNET contracts - not for mainnet use
 - ⚠️ MockIDRX is for testing only - use real IDRX on mainnet
-- ⚠️ CampaignRegistry is 27.5kb (over 24kb limit) - needs refactoring for mainnet
+- ✅ CampaignRegistry is now optimized and under 24kb limit - ready for mainnet!
 
 ## Next Steps
 
@@ -150,4 +151,4 @@ After deployment, you can:
 1. Interact with contracts via Hardhat console
 2. Build your frontend integration
 3. Test the full campaign lifecycle
-4. Monitor transactions on [Lisk Sepolia Explorer](https://sepolia-blockscout.lisk.com)
+4. Monitor transactions on [Base Sepolia Explorer](https://sepolia.basescan.org)

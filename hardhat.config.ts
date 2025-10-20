@@ -16,32 +16,38 @@ const config: HardhatUserConfig = {
         runs: 1,
       },
       viaIR: true,
+      debug: {
+        revertStrings: "strip",
+      },
     },
   },
   networks: {
     hardhat: {
       allowUnlimitedContractSize: true,
     },
-    "lisk-sepolia": {
-      url: "https://rpc.sepolia-api.lisk.com",
-      chainId: 4202,
+    "base-sepolia": {
+      url: process.env.BASE_SEPOLIA_RPC_URL || "https://base-sepolia-rpc.publicnode.com",
+      chainId: 84532,
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
   },
   etherscan: {
     apiKey: {
-      "lisk-sepolia": process.env.ETHERSCAN_API_KEY || "abc",
+      "base-sepolia": process.env.BASESCAN_API_KEY || "abc",
     },
     customChains: [
       {
-        network: "lisk-sepolia",
-        chainId: 4202,
+        network: "base-sepolia",
+        chainId: 84532,
         urls: {
-          apiURL: "https://sepolia-blockscout.lisk.com/api",
-          browserURL: "https://sepolia-blockscout.lisk.com",
+          apiURL: "https://api-sepolia.basescan.org/api",
+          browserURL: "https://sepolia.basescan.org",
         },
       },
     ],
+  },
+  sourcify: {
+    enabled: true,
   },
   typechain: {
     outDir: "typechain-types",

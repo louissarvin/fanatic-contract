@@ -3,7 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 async function main() {
-  console.log("🚀 Starting deployment to Lisk Sepolia...\n");
+  console.log("🚀 Starting deployment to Base Sepolia...\n");
 
   const [deployer] = await ethers.getSigners();
   console.log("📍 Deploying contracts with account:", deployer.address);
@@ -11,8 +11,8 @@ async function main() {
   const balance = await ethers.provider.getBalance(deployer.address);
   console.log("💰 Account balance:", ethers.formatEther(balance), "ETH\n");
 
-  // Read parameters from lisk-sepolia.json if exists
-  const parametersPath = path.join(__dirname, "..", "ignition", "parameters", "lisk-sepolia.json");
+  // Read parameters from base-sepolia.json if exists
+  const parametersPath = path.join(__dirname, "..", "ignition", "parameters", "base-sepolia.json");
   let platformWallet = deployer.address;
   let campaignCreationFee = "10000";
 
@@ -70,19 +70,19 @@ async function main() {
   console.log("   CampaignRegistry:  ", campaignRegistryAddress);
 
   console.log("\n🔍 Block Explorer:");
-  console.log("   MockIDRX:          https://sepolia-blockscout.lisk.com/address/" + mockIDRXAddress);
-  console.log("   ArtistIdentity:    https://sepolia-blockscout.lisk.com/address/" + artistIdentityAddress);
-  console.log("   CampaignRegistry:  https://sepolia-blockscout.lisk.com/address/" + campaignRegistryAddress);
+  console.log("   MockIDRX:          https://sepolia.basescan.org/address/" + mockIDRXAddress);
+  console.log("   ArtistIdentity:    https://sepolia.basescan.org/address/" + artistIdentityAddress);
+  console.log("   CampaignRegistry:  https://sepolia.basescan.org/address/" + campaignRegistryAddress);
 
   console.log("\n✅ Verify Contracts:");
-  console.log(`   npx hardhat verify --network lisk-sepolia ${mockIDRXAddress}`);
-  console.log(`   npx hardhat verify --network lisk-sepolia ${artistIdentityAddress}`);
-  console.log(`   npx hardhat verify --network lisk-sepolia ${campaignRegistryAddress} ${artistIdentityAddress} ${mockIDRXAddress} ${platformWallet} ${campaignCreationFee}`);
+  console.log(`   npx hardhat verify --network base-sepolia ${mockIDRXAddress}`);
+  console.log(`   npx hardhat verify --network base-sepolia ${artistIdentityAddress}`);
+  console.log(`   npx hardhat verify --network base-sepolia ${campaignRegistryAddress} ${artistIdentityAddress} ${mockIDRXAddress} ${platformWallet} ${campaignCreationFee}`);
 
   // Save deployment info
   const deploymentInfo = {
-    network: "lisk-sepolia",
-    chainId: 4202,
+    network: "base-sepolia",
+    chainId: 84532,
     deployer: deployer.address,
     timestamp: new Date().toISOString(),
     contracts: {
@@ -95,14 +95,14 @@ async function main() {
       campaignCreationFee,
     },
     blockExplorer: {
-      MockIDRX: `https://sepolia-blockscout.lisk.com/address/${mockIDRXAddress}`,
-      ArtistIdentity: `https://sepolia-blockscout.lisk.com/address/${artistIdentityAddress}`,
-      CampaignRegistry: `https://sepolia-blockscout.lisk.com/address/${campaignRegistryAddress}`,
+      MockIDRX: `https://sepolia.basescan.org/address/${mockIDRXAddress}`,
+      ArtistIdentity: `https://sepolia.basescan.org/address/${artistIdentityAddress}`,
+      CampaignRegistry: `https://sepolia.basescan.org/address/${campaignRegistryAddress}`,
     },
     verifyCommands: {
-      MockIDRX: `npx hardhat verify --network lisk-sepolia ${mockIDRXAddress}`,
-      ArtistIdentity: `npx hardhat verify --network lisk-sepolia ${artistIdentityAddress}`,
-      CampaignRegistry: `npx hardhat verify --network lisk-sepolia ${campaignRegistryAddress} ${artistIdentityAddress} ${mockIDRXAddress} ${platformWallet} ${campaignCreationFee}`,
+      MockIDRX: `npx hardhat verify --network base-sepolia ${mockIDRXAddress}`,
+      ArtistIdentity: `npx hardhat verify --network base-sepolia ${artistIdentityAddress}`,
+      CampaignRegistry: `npx hardhat verify --network base-sepolia ${campaignRegistryAddress} ${artistIdentityAddress} ${mockIDRXAddress} ${platformWallet} ${campaignCreationFee}`,
     },
   };
 
@@ -111,7 +111,7 @@ async function main() {
     fs.mkdirSync(deploymentsDir);
   }
 
-  const filename = `lisk-sepolia-${Date.now()}.json`;
+  const filename = `base-sepolia-${Date.now()}.json`;
   fs.writeFileSync(
     path.join(deploymentsDir, filename),
     JSON.stringify(deploymentInfo, null, 2)
